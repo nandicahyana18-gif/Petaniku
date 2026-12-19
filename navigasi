@@ -1,0 +1,7 @@
+Action: create_file({"file_text":"import { Platform } from \"react-native\";\n\n//
+iOS 26+ renders native (liquid glass) bottom tabs; everything else uses the\n// 
+classic JS <Tabs>.
+Gate is defined once here and imported by every tab screen.\nexport 
+const usesNativeTabs = Platform.OS ===
+\"ios\" && parseInt(String(Platform.Version), 
+10) >= 26;\n","path":"/app/frontend/src/navigation.ts"})
