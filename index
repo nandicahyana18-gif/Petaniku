@@ -1,0 +1,5 @@
+Action: search_replace({"new_str":"import { fonts, makeStyles, radius, size, spacing, useTheme } 
+from \"@/src/theme\";","old_str":"import { fonts, 
+makeStyles, radius, size, spacing } from \"@/src/theme\";","path":"/app/
+frontend/app/(tabs)/index.tsx"})
+Observation: Edit was successful.
