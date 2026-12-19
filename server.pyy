@@ -1,0 +1,35 @@
+
+Action: search_replace({"new_str":"def _oid_to_str(v):\n 
+return str(v)\n\n\nPyObjectId = Annotated[str,BeforeValidator(_oid_to_str)]
+\n\n\nclass BaseDocument(BaseModel):\n  
+id: Optional[str] = Field(default=None)\n   
+model_config = {\"populate_by_name\": True}\n\n   
+def to_mongo(self) -> dict:\n     
+# `_id` is never written by the app; Mongo generates it.\n     
+return self.model_dump(exclude_none=True, exclude={\"id\"})\n\n   
+@classmethod\n   
+def from_mongo(cls, doc):\n      
+if not doc:\n           
+return None\n       
+data = dict(doc)\n      
+oid = data.pop(\"_id\", None)\n        
+data[\"id\"] = str(oid) if oid is not None else data.get(\"id\")\n     
+return cls(**data)","old_str":"def _oid_to_str(v):\n   
+return str(v)\n\n\nPyObjectId = Annotated[str, BeforeValidator(_oid_to_str)]\n\n\nclass
+BaseDocument(BaseModel):\n   
+id: Optional[PyObjectId] = Field(default=None, alias=\"_id\")\n  
+model_config = {\"populate_by_name\": True}\n\n  
+def to_mongo(self) -> dict:\n      
+data = self.model_dump(by_alias=True, exclude_none=True)\n      
+if not data.get(\"_id\"):\n         
+data.pop(\"_id\", None)\n     
+return data\n\n 
+@classmethod\n   
+def from_mongo(cls, doc):\n      
+if not doc:\n         
+return None\n    
+data = dict(doc)\n      
+if data.get(\"_id\") is not None:\n          
+data[\"_id\"] = str(data[\"_id\"])\n      
+return cls(**data)","path":"/app/backend/server.py"})
+Observation: Edit was successful.
