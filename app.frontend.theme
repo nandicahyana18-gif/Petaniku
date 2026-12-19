@@ -1,0 +1,6 @@
+Action: search_replace({"new_str":"export const size = {\n  sm: 12,\n 
+base: 14,\n  lg: 16,\n  xl: 20,\n  xxl: 24,\n  hero: 28,\n} as const;","old_str":"export const type =
+{\n  sm: 12,\n
+base: 14,\n  
+lg: 16,\n  xl: 20,\n  xxl: 24,\n
+hero: 28,\n} as const;","path":"/app/frontend/src/theme.ts"})
